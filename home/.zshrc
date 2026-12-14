@@ -42,8 +42,7 @@ if [[ $- == *i* && -r "$HOME/.duti" ]]; then
         # .zshrc resets PATH; include Homebrew for Apple Silicon and Intel.
         export PATH="${HOMEBREW_PREFIX:-/opt/homebrew}/bin:/usr/local/bin:$PATH"
         if command -v duti >/dev/null 2>&1; then
-            duti "$HOME/.duti" &
-            disown "$!"
+            duti "$HOME/.duti"
         fi
-    ) >/dev/null 2>&1
+    ) </dev/null >/dev/null 2>&1 &!
 fi
