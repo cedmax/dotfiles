@@ -35,3 +35,14 @@ export THEFUCK_PRIORITY="git_hook_bypass=1100"
 if [[ -d "~/.zsh_plugins/zsh-hist/" ]]; then 
     source ~/.zsh_plugins/zsh-hist/zsh-hist.plugin.zsh
 fi
+
+# Restore default application associations without blocking interactive shells.
+if [[ $- == *i* && -r "$HOME/.duti" ]]; then
+    (
+        # .zshrc resets PATH; include Homebrew for Apple Silicon and Intel.
+        export PATH="${HOMEBREW_PREFIX:-/opt/homebrew}/bin:/usr/local/bin:$PATH"
+        if command -v duti >/dev/null 2>&1; then
+            duti "$HOME/.duti"
+        fi
+    ) </dev/null >/dev/null 2>&1 &!
+fi

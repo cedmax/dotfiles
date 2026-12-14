@@ -24,6 +24,12 @@ homeshick link -b -f dotfiles
 echo "${bold}Installing Homebrew packages...${endbold}"
 brew bundle --file="$HOME/Brewfile"
 
+# Configure default application associations after installing apps
+echo "${bold}Setting default applications...${endbold}"
+if [ -r "$HOME/.duti" ] && command -v duti >/dev/null 2>&1; then
+    duti "$HOME/.duti"
+fi
+
 mkdir .zsh_plugins
 git clone git@github.com:marlonrichert/zsh-hist.git .zsh_plugins/zsh-hist 
 
